@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BankFlow | Java Banking Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">B</span><span>BankFlow</span></div>
+    <span class="top-note">Java + Spring Boot · Educational demo</span>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <div><p class="eyebrow">FINTECH LAB / TRANSACTION MANAGEMENT</p><h1>Banking operations, simplified.</h1>
+        <p class="subtitle">Create demo accounts, move funds, and review a clear transaction ledger.</p>
+      </div>
+      <span class="chip">H2 SQL · REST APIs</span>
+    </div>
+    <section class="stats" aria-label="Dashboard summary">
+      <article class="stat"><span>Total demo funds</span><strong id="totalBalance">₹0.00</strong><small>Across all accounts</small></article>
+      <article class="stat"><span>Active accounts</span><strong id="accountCount">0</strong><small>Created in this session</small></article>
+      <article class="stat"><span>Ledger entries</span><strong id="ledgerCount">0</strong><small>Recorded activities</small></article>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div class="columns">
+      <section class="panel"><div class="panel-header"><h2>Create an account</h2><p>Add a demo account holder.</p></div>
+        <form id="createForm"><label for="owner">Account holder</label><input id="owner" name="owner" placeholder="e.g. Alex Sharma" maxlength="80" required>
+          <button type="submit" class="primary">Create account</button></form>
+      </section>
+      <section class="panel"><div class="panel-header"><h2>Cash operations</h2><p>Deposit or withdraw from an account.</p></div>
+        <form id="moneyForm"><label for="moneyAccount">Account</label><select id="moneyAccount" required></select>
+          <div class="form-row"><div><label for="moneyType">Action</label><select id="moneyType"><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option></select></div>
+          <div><label for="moneyAmount">Amount (₹)</label><input type="number" min=".01" step=".01" id="moneyAmount" placeholder="100.00" required></div></div>
+          <button type="submit" class="primary">Submit operation</button></form>
+      </section>
+      <section class="panel"><div class="panel-header"><h2>Transfer funds</h2><p>Move demo money atomically between accounts.</p></div>
+        <form id="transferForm"><label for="fromAccount">From</label><select id="fromAccount" required></select>
+          <label for="toAccount">To</label><select id="toAccount" required></select>
+          <label for="transferAmount">Amount (₹)</label><input type="number" min=".01" step=".01" id="transferAmount" placeholder="50.00" required>
+          <button type="submit" class="primary">Transfer funds</button></form>
+      </section>
+    </div>
+    <div class="tables">
+      <section class="panel full"><div class="panel-header"><h2>Accounts</h2><p>Balance by account holder</p></div>
+        <div class="scroll"><table><thead><tr><th>ID</th><th>Account holder</th><th>Balance</th></tr></thead><tbody id="accountsTable"></tbody></table></div>
+      </section>
+      <section class="panel full"><div class="panel-header"><h2>Recent activity</h2><p>Latest 12 ledger entries</p></div>
+        <div class="scroll"><table><thead><tr><th>Type</th><th>Account</th><th>Amount</th><th>Time</th></tr></thead><tbody id="activityTable"></tbody></table></div>
+      </section>
+    </div>
+    <footer>Demo only — no authentication or real-money integration. Do not enter sensitive data.</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
